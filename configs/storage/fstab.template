@@ -1,0 +1,1 @@
+UUID=__FILESYSTEM_UUID__ /srv/nexinfra ext4 defaults,noauto,nofail,nodev,nosuid 0 0

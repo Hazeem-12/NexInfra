@@ -1,0 +1,15 @@
+[Unit]
+Description=NexInfra Secure SSH Service
+Requires=nexinfra-firewall.service
+After=network.target nexinfra-firewall.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/install -d -o root -g root -m 755 /run/sshd
+ExecStartPre=/usr/sbin/sshd -t -f /etc/ssh/sshd_config_nexinfra
+ExecStart=/usr/sbin/sshd -D -e -f /etc/ssh/sshd_config_nexinfra
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

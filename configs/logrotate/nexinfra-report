@@ -1,0 +1,11 @@
+/srv/nexinfra/reports/health.log {
+    daily
+    rotate 7
+    maxsize 5M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    su nexreport sysadmins
+    create 0640 nexreport sysadmins
+}

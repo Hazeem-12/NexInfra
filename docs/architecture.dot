@@ -1,0 +1,41 @@
+digraph NexInfra {
+  graph [rankdir=TB, bgcolor=white, pad=0.25, nodesep=0.35, ranksep=0.45, fontname="DejaVu Sans", fontsize=23, label="NexInfra | Secure Linux infrastructure", labelloc=t, color="#333333", compound=true];
+  node [shape=box, style="rounded", color="#252525", fontcolor="#111111", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#505050", fontcolor="#222222", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+  user [label="Local SSH client\neng01 • ED25519 key"];
+  other [label="Other traffic to TCP 2222"];
+  subgraph cluster_wsl {
+    label="Ubuntu 24.04 LTS • WSL2"; labelloc=b; labeljust=l; fontsize=15; fontname="DejaVu Sans"; color="#666666"; style="rounded"; margin=24;
+    fw [label="nftables\nLoopback-only policy", shape=box];
+    drop [label="DROP", shape=box, style="rounded,dashed"];
+    ssh [label="Dedicated sshd\n127.0.0.1:2222"];
+    roles [label="Local identity & ACLs\nEngineering • QA • Finance • Sysadmins"];
+    scope [label="Restricted sudoers\nRestart report service only"];
+    timer [label="systemd timer\nEvery 15 minutes"];
+    service [label="nexreport service\nNon-root • resource limits • isolation"];
+    disk [label="1 GiB protected disk image\nGPT → ext4 → UUID mount", shape=cylinder];
+    dirs [label="/srv/nexinfra\nDepartment folders • shared • backups"];
+    report [label="reports/health.log\nTimestamped operational reports", shape=note];
+    rotate [label="logrotate\n7 retained archives"];
+    journal [label="systemd journal\nSSH • sudo • service events", shape=note];
+    fw -> ssh [label="permit"];
+    fw -> drop [label="drop non-local traffic", style=dashed];
+    ssh -> roles [label="authenticated"];
+    roles -> dirs [label="authorized access"];
+    roles -> scope [label="engineering"];
+    scope -> service [label="manual trigger"];
+    timer -> service [label="scheduled trigger"];
+    disk -> dirs [label="persistent mount"];
+    dirs -> report [style=dashed, label="reports directory"];
+    service -> report [label="append"];
+    report -> rotate [label="rotate"];
+    ssh -> journal [style=dashed, label="events"];
+    service -> journal [style=dashed, label="events"];
+    {rank=same; fw; drop;}
+    {rank=same; roles; timer; disk;}
+    {rank=same; scope; dirs;}
+    {rank=same; service; report;}
+  }
+  user -> fw [label="localhost"];
+  other -> fw [label="non-local destination"];
+}

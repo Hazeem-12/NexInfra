@@ -1,0 +1,11 @@
+[Unit]
+Description=NexInfra Automated Health Reporting
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00
+Persistent=true
+AccuracySec=1s
+Unit=nexinfra-report.service
+
+[Install]
+WantedBy=timers.target

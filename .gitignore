@@ -1,0 +1,49 @@
+# Virtual disk images
+*.img
+*.vhd
+*.vhdx
+
+# Credentials and private keys
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+nexinfra_eng01*
+ssh_host_*_key*
+
+# Runtime logs and backups
+*.log
+*.log.*
+*.tar
+*.tar.gz
+*.bak
+
+# Local editor files
+*.swp
+.DS_Store# Virtual disk images
+*.img
+*.vhd
+*.vhdx
+
+# Credentials and private keys
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+nexinfra_eng01*
+ssh_host_*_key*
+
+# Runtime logs and backups
+*.log
+*.log.*
+*.tar
+*.tar.gz
+*.bak
+
+# Local editor files
+*.swp
+.DS_Store

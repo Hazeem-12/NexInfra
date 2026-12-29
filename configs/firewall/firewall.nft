@@ -1,0 +1,12 @@
+add table inet nexinfra
+delete table inet nexinfra
+
+table inet nexinfra {
+    chain input {
+        type filter hook input priority 0; policy accept;
+
+        iifname "lo" ip daddr 127.0.0.1 tcp dport 2222 counter accept
+
+        tcp dport 2222 counter drop
+    }
+}

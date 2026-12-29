@@ -1,0 +1,16 @@
+[Unit]
+Description=NexInfra Persistent Storage
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/bin/test -f /var/lib/nexinfra/nexinfra.img
+ExecStart=/usr/sbin/losetup --find --show --partscan --nooverlap /var/lib/nexinfra/nexinfra.img
+ExecStart=/usr/bin/udevadm settle --timeout=15
+ExecStart=/usr/bin/mount /srv/nexinfra
+ExecStop=/usr/bin/umount /srv/nexinfra
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

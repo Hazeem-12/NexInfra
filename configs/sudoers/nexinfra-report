@@ -1,0 +1,1 @@
+%engineering ALL=(root) NOPASSWD: /usr/bin/systemctl restart nexinfra-report.service

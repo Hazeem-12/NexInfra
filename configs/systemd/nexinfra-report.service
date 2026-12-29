@@ -1,0 +1,13 @@
+[Unit]
+Description=NexInfra Operational Health Report
+Requires=nexinfra-storage.service
+After=nexinfra-storage.service
+ConditionPathIsMountPoint=/srv/nexinfra
+
+[Service]
+Type=oneshot
+User=nexreport
+Group=nexreport
+NoNewPrivileges=yes
+UMask=0027
+ExecStart=/bin/sh -ec '{ echo "=== NexInfra Health Report ==="; /usr/bin/date -Is; /usr/bin/uptime; /usr/bin/free -h; /usr/bin/df -h /srv/nexinfra; echo "=============================="; } >> /srv/nexinfra/reports/health.log'

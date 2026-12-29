@@ -1,0 +1,51 @@
+========================================
+ NexInfra Infrastructure Validation
+========================================
+
+[PASS] Group exists: engineering
+[PASS] Group exists: qa
+[PASS] Group exists: finance
+[PASS] Group exists: sysadmins
+[PASS] Account exists: eng01
+[PASS] Account exists: eng02
+[PASS] Account exists: qa01
+[PASS] Account exists: qa02
+[PASS] Account exists: fin01
+[PASS] Account exists: fin02
+[PASS] Account exists: admin01
+[PASS] Account exists: nexreport
+[PASS] Reporting account has no login shell
+[PASS] Dedicated storage mounted
+[PASS] Storage uses ext4
+[PASS] Storage nodev protection
+[PASS] Storage nosuid protection
+[PASS] Disk image permissions are 600
+[PASS] Engineering access permitted
+[PASS] Finance access to engineering denied
+[PASS] Administrator access to engineering
+[PASS] Reporting account can write reports
+[PASS] Unit active: nexinfra-storage.service
+[PASS] Startup enabled: nexinfra-storage.service
+[PASS] Unit active: nexinfra-firewall.service
+[PASS] Startup enabled: nexinfra-firewall.service
+[PASS] Unit active: nexinfra-sshd.service
+[PASS] Startup enabled: nexinfra-sshd.service
+[PASS] Unit active: nexinfra-report.timer
+[PASS] Startup enabled: nexinfra-report.timer
+[PASS] NexInfra SSH port available
+[PASS] Firewall table exists
+[PASS] Sudoers configuration valid
+[PASS] Engineering reporting privilege permitted
+[PASS] Engineering Nginx privilege denied
+[PASS] Health report exists and contains data
+[PASS] Log rotation configuration exists
+[PASS] Log rotation timer active
+[PASS] Reporting filesystem protection enabled
+[PASS] Reporting home protection enabled
+[PASS] Reporting memory limit configured
+
+========================================
+Passed: 41
+Failed: 0
+Total:  41
+========================================
