@@ -1,5 +1,9 @@
 # NexInfra
 
+**Lab results:** 41/41 automated infrastructure checks passed · 13 documented screenshots · Reporting-service exposure score improved from 9.0 to 3.8 (systemd heuristic; lower is better).
+
+[Implementation evidence](evidence/README.md) | [Final validation screenshot](evidence/screenshots/13-validation-summary.png) | [Validation output](tests/validation-output.txt)
+
 **Secure Linux infrastructure and automation lab**
 
 NexInfra models a small organization's internal Linux server. It combines departmental access control, persistent storage, secure administration, service automation and operational reporting on Ubuntu 24.04 LTS under WSL2.
